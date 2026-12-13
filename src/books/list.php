@@ -1,0 +1,53 @@
+<?php
+require __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+$stmt = $pdo->prepare('
+    SELECT b.id, b.title, b.author, b.isbn,
+           c.name AS category_name,
+           b.year_published, b.quantity
+    FROM books b
+    LEFT JOIN categories c ON b.category_id = c.id
+    ORDER BY b.title
+');
+$stmt->execute();
+$books = $stmt->fetchAll();
+
+$pageTitle = 'Books';
+include __DIR__ . '/../includes/header.php';
+?>
+<h2>Books</h2>
+<p><a href="add.php">Add book</a></p>
+
+<?php if (!$books): ?>
+    <p>No books found.</p>
+<?php else: ?>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($books as $book): ?>
+            <tr>
+                <td><?= e($book['title']) ?></td>
+                <td><?= e($book['author']) ?></td>
+                <td><?= e($book['isbn']) ?></td>
+                <td><?= e($book['category_name']) ?></td>
+                <td><?= e($book['year_published']) ?></td>
+                <td><?= e($book['quantity']) ?></td>
+                <td><a href="edit.php?id=<?= e($book['id']) ?>">Edit</a></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+<?php include __DIR__ . '/../includes/footer.php'; ?>
