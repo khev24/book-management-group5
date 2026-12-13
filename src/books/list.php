@@ -19,29 +19,33 @@ include __DIR__ . '/../includes/header.php';
 <h2>Books</h2>
 <p><a href="add.php">Add book</a></p>
 
-<table>
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>ISBN</th>
-            <th>Category</th>
-            <th>Year</th>
-            <th>Quantity</th>
-        </tr>
-    </thead>
-    <tbody>
-    <?php foreach ($books as $book): ?>
-        <tr>
-            <td><?= e($book['title']) ?></td>
-            <td><?= e($book['author']) ?></td>
-            <td><?= e($book['isbn']) ?></td>
-            <td><?= e($book['category_name']) ?></td>
-            <td><?= e($book['year_published']) ?></td>
-            <td><?= e($book['quantity']) ?></td>
-        </tr>
-    <?php endforeach; ?>
-    </tbody>
-</table>
+<?php if (!$books): ?>
+    <p>No books found.</p>
+<?php else: ?>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($books as $book): ?>
+            <tr>
+                <td><?= e($book['title']) ?></td>
+                <td><?= e($book['author']) ?></td>
+                <td><?= e($book['isbn']) ?></td>
+                <td><?= e($book['category_name']) ?></td>
+                <td><?= e($book['year_published']) ?></td>
+                <td><?= e($book['quantity']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
