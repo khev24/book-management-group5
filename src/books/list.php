@@ -31,6 +31,7 @@ include __DIR__ . '/../includes/header.php';
                 <th>Category</th>
                 <th>Year</th>
                 <th>Quantity</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -42,6 +43,7 @@ include __DIR__ . '/../includes/header.php';
                 <td><?= e($book['category_name']) ?></td>
                 <td><?= e($book['year_published']) ?></td>
                 <td><?= e($book['quantity']) ?></td>
+                <td><a href="edit.php?id=<?= e($book['id']) ?>">Edit</a></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
