@@ -14,3 +14,14 @@ CREATE TABLE books (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (category_id) REFERENCES categories(id)
 );
+
+
+INSERT INTO categories (name) VALUES
+  ('Fiction'), ('Science'), ('Technology');
+
+INSERT INTO books
+  (title, author, isbn, category_id, year_published, quantity)
+VALUES
+  ('Noli Me Tangere', 'Jose Rizal', 'SAMPLE-0001', 1, 1887, 3),
+  ('A Brief History of Time', 'Stephen Hawking', 'SAMPLE-0002', 2, 1988, 2),
+  ('Clean Code', 'Robert C. Martin', 'SAMPLE-0003', 3, 2008, 5);
