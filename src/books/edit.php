@@ -46,6 +46,25 @@ if (!$notFound && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors && !in_array((int) $old['category_id'], array_map('intval', array_column($categories, 'id')), true)) {
         $errors[] = 'Please choose a category from the list.';
     }
+
+    // Update only this book
+    if (!$errors) {
+        $stmt = $pdo->prepare(
+            'UPDATE books
+             SET title = ?, author = ?, isbn = ?, category_id = ?, year_published = ?, quantity = ?
+             WHERE id = ?'
+        );
+        $stmt->execute([
+            $old['title'],
+            $old['author'],
+            $old['isbn'],
+            (int) $old['category_id'],
+            (int) $old['year_published'],
+            (int) $old['quantity'],
+            $id,
+        ]);
+        $success = true;
+    }
 }
 
 $pageTitle = 'Edit Book';
@@ -60,6 +79,12 @@ include __DIR__ . '/../includes/header.php';
             Book not found. <a href="list.php">Back to all books</a>
         </div>
     <?php else: ?>
+
+        <?php if ($success): ?>
+            <div class="alert alert-success">
+                Book updated. <a href="list.php">View all books</a>
+            </div>
+        <?php endif; ?>
 
         <?php if ($errors): ?>
             <div class="alert alert-error">
