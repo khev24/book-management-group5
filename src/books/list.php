@@ -44,6 +44,10 @@ include __DIR__ . '/../includes/header.php';
                 <td><?= e($book['year_published']) ?></td>
                 <td><?= e($book['quantity']) ?></td>
                 <td><a href="edit.php?id=<?= e($book['id']) ?>">Edit</a></td>
+                <form method="POST" action="delete.php" class="delete-form" style="display:inline">
+        <input type="hidden" name="id" value="<?= e($book['id']) ?>">
+        <button type="submit">Delete</button>
+    </form>
             </tr>
         <?php endforeach; ?>
         </tbody>
