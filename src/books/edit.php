@@ -34,6 +34,20 @@ if (!$notFound) {
 // Categories for the dropdown
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
 
+if (!$notFound && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach ($old as $field => $_) {
+        $old[$field] = trim($_POST[$field] ?? '');
+    }
+
+    // Check the input with validate_book()
+    $errors = validate_book($old);
+
+    // The chosen category must really exist
+    if (!$errors && !in_array((int) $old['category_id'], array_map('intval', array_column($categories, 'id')), true)) {
+        $errors[] = 'Please choose a category from the list.';
+    }
+}
+
 $pageTitle = 'Edit Book';
 include __DIR__ . '/../includes/header.php';
 ?>
@@ -46,6 +60,16 @@ include __DIR__ . '/../includes/header.php';
             Book not found. <a href="list.php">Back to all books</a>
         </div>
     <?php else: ?>
+
+        <?php if ($errors): ?>
+            <div class="alert alert-error">
+                <ul>
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= e($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
 
         <form id="add-book-form" method="post" action="edit.php?id=<?= e($id) ?>" novalidate>
             <div class="form-group">
