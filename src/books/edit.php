@@ -31,6 +31,9 @@ if (!$notFound) {
     }
 }
 
+// Categories for the dropdown
+$categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
+
 $pageTitle = 'Edit Book';
 include __DIR__ . '/../includes/header.php';
 ?>
@@ -44,7 +47,62 @@ include __DIR__ . '/../includes/header.php';
         </div>
     <?php else: ?>
 
-        <p>Editing: <?= e($old['title']) ?></p>
+        <form id="add-book-form" method="post" action="edit.php?id=<?= e($id) ?>" novalidate>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" maxlength="200" value="<?= e($old['title']) ?>">
+                <div class="error-text"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" maxlength="150" value="<?= e($old['author']) ?>">
+                <div class="error-text"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="isbn">ISBN <span class="hint">(max 20 characters)</span></label>
+                    <input type="text" id="isbn" name="isbn" maxlength="20" value="<?= e($old['isbn']) ?>">
+                    <div class="error-text"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category_id">Category</label>
+                    <select id="category_id" name="category_id">
+                        <option value="">Select a category</option>
+                        <?php foreach ($categories as $cat): ?>
+                            <option value="<?= e($cat['id']) ?>"
+                                <?= (string) $cat['id'] === $old['category_id'] ? 'selected' : '' ?>>
+                                <?= e($cat['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="error-text"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="year_published">Year published</label>
+                    <input type="number" id="year_published" name="year_published" value="<?= e($old['year_published']) ?>">
+                    <div class="error-text"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="0" value="<?= e($old['quantity']) ?>">
+                    <div class="error-text"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update book</button>
+                <a href="list.php" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+        <script src="/assets/js/validation.js"></script>
     <?php endif; ?>
 </div>
 
