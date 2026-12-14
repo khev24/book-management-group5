@@ -7,13 +7,13 @@ $success = false;
 $notFound = false;
 $old = [];
 
-// Read the id from the link and check that it is a number
+// 1. Read the id from the link and check that it is a number
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
     $notFound = true;
 }
 
-// Get that book. If it does not exist, show "Book not found"
+// 2. Get that book. If it does not exist, show "Book not found"
 if (!$notFound) {
     $stmt = $pdo->prepare(
         'SELECT title, author, isbn, category_id, year_published, quantity
@@ -39,7 +39,7 @@ if (!$notFound && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $old[$field] = trim($_POST[$field] ?? '');
     }
 
-    // Check the input with validate_book()
+    // 4. Check the input with validate_book()
     $errors = validate_book($old);
 
     // The chosen category must really exist
@@ -47,24 +47,36 @@ if (!$notFound && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please choose a category from the list.';
     }
 
-    // Update only this book
+    // Then UPDATE ... WHERE id = ?
     if (!$errors) {
-        $stmt = $pdo->prepare(
-            'UPDATE books
-             SET title = ?, author = ?, isbn = ?, category_id = ?, year_published = ?, quantity = ?
-             WHERE id = ?'
-        );
-        $stmt->execute([
-            $old['title'],
-            $old['author'],
-            $old['isbn'],
-            (int) $old['category_id'],
-            (int) $old['year_published'],
-            (int) $old['quantity'],
-            $id,
-        ]);
-        $success = true;
+        try {
+            $stmt = $pdo->prepare(
+                'UPDATE books
+                 SET title = ?, author = ?, isbn = ?, category_id = ?, year_published = ?, quantity = ?
+                 WHERE id = ?'
+            );
+            $stmt->execute([
+                $old['title'],
+                $old['author'],
+                $old['isbn'],
+                (int) $old['category_id'],
+                (int) $old['year_published'],
+                (int) $old['quantity'],
+                $id,
+            ]);
+            $success = true;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') { // UNIQUE isbn
+                $errors[] = 'A book with this ISBN already exists.';
+            } else {
+                throw $e;
+            }
+        }
     }
+}
+
+if ($notFound) {
+    http_response_code(404);
 }
 
 $pageTitle = 'Edit Book';
