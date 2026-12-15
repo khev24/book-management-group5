@@ -4,7 +4,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="hero">
-    <h1>Book Management System for Librarians</h1>
+    <h1>Book Management System by Group 5</h1>
     <p>Keep a record of the library's books: add, view, search, update and delete them.</p>
     <div class="actions">
         <a class="btn btn-primary" href="/books/list.php">View Books</a>
