@@ -17,6 +17,11 @@ if ($q !== '') {
     $params[] = "%$q%";
 }
 
+if ($category_id !== '') {
+    $where[] = 'b.category_id = ?';
+    $params[] = $category_id;
+}
+
 $sql = '
     SELECT b.id, b.title, b.author, b.isbn,
            c.name AS category_name,
