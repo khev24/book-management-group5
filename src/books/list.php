@@ -43,24 +43,27 @@ $books = $stmt->fetchAll();
 $pageTitle = 'Books';
 include __DIR__ . '/../includes/header.php';
 ?>
-<h2>Books</h2>
-<p><a href="add.php">Add book</a></p>
+<div class="page-head">
+    <h2>Books</h2>
+    <a class="btn btn-primary" href="add.php">Add book</a>
+</div>
 
-<form method="GET">
-    <input type="text" name="q" placeholder="Search title or author" value="<?= e($q) ?>">
-    <select name="category_id">
+<form method="GET" class="search-form">
+    <input type="text" name="q" placeholder="Search title or author" value="<?= e($q) ?>" aria-label="Search title or author">
+    <select name="category_id" aria-label="Filter by category">
         <option value=""<?= $category_id === '' ? ' selected' : '' ?>>All categories</option>
         <?php foreach ($categories as $cat): ?>
             <option value="<?= e($cat['id']) ?>"<?= (string)$category_id === (string)$cat['id'] ? ' selected' : '' ?>><?= e($cat['name']) ?></option>
         <?php endforeach; ?>
     </select>
-    <button type="submit">Search</button>
-    <a href="list.php">Clear</a>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="list.php" class="btn btn-secondary">Clear</a>
 </form>
 
 <?php if (!$books): ?>
-    <p>No books found.</p>
+    <p class="empty">No books found.</p>
 <?php else: ?>
+    <div class="table-wrap">
     <table>
         <thead>
             <tr>
@@ -83,16 +86,19 @@ include __DIR__ . '/../includes/header.php';
                 <td><?= e($book['year_published']) ?></td>
                 <td><?= e($book['quantity']) ?></td>
                 <td>
-                    <a href="edit.php?id=<?= e($book['id']) ?>">Edit</a>
-                    <form method="POST" action="delete.php" class="delete-form" style="display:inline">
-                    <input type="hidden" name="id" value="<?= e($book['id']) ?>">
-                    <button type="submit">Delete</button>
-                    </form>
+                    <div class="row-actions">
+                        <a class="btn btn-secondary btn-sm" href="edit.php?id=<?= e($book['id']) ?>">Edit</a>
+                        <form method="POST" action="delete.php" class="delete-form">
+                            <input type="hidden" name="id" value="<?= e($book['id']) ?>">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
                 </td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
