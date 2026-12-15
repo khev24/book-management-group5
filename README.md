@@ -35,3 +35,14 @@ A small web app for a librarian or admin to keep a record of books: add, view, s
    ```
 5. Open the app at http://localhost:8080 and phpMyAdmin at http://localhost:8081 (log in with `DB_USER` and `DB_PASSWORD` from `.env`).
 6. Stop the project with `docker compose down`. To reset the database, use `docker compose down -v`.
+
+## Screenshots
+| Page | Screenshot |
+|---|---|
+| Home | ![Home](docs/screenshots/home.png) |
+| Book list | ![Book list](docs/screenshots/book-list.png) |
+| Search and filter | ![Search](docs/screenshots/search.png) |
+| Add book | ![Add book](docs/screenshots/add-book.png) |
+| Edit book | ![Edit book](docs/screenshots/edit-book.png) |
+| Delete confirmation | ![Delete](docs/screenshots/delete-confirm.png) |
+| Categories | ![Categories](docs/screenshots/categories.png) |
