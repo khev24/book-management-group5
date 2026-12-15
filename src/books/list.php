@@ -8,15 +8,31 @@ $category_id = $_GET['category_id'] ?? '';
 $catStmt = $pdo->query('SELECT id, name FROM categories ORDER BY name');
 $categories = $catStmt->fetchAll();
 
-$stmt = $pdo->prepare('
+$where = [];
+$params = [];
+
+if ($q !== '') {
+    $where[] = '(b.title LIKE ? OR b.author LIKE ?)';
+    $params[] = "%$q%";
+    $params[] = "%$q%";
+}
+
+$sql = '
     SELECT b.id, b.title, b.author, b.isbn,
            c.name AS category_name,
            b.year_published, b.quantity
     FROM books b
     LEFT JOIN categories c ON b.category_id = c.id
-    ORDER BY b.title
-');
-$stmt->execute();
+';
+
+if ($where) {
+    $sql .= ' WHERE ' . implode(' AND ', $where);
+}
+
+$sql .= ' ORDER BY b.title';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $books = $stmt->fetchAll();
 
 $pageTitle = 'Books';
