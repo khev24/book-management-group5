@@ -47,11 +47,11 @@ include __DIR__ . '/../includes/header.php';
 <p><a href="add.php">Add book</a></p>
 
 <form method="GET">
-    <input type="text" name="q" placeholder="Search title or author">
+    <input type="text" name="q" placeholder="Search title or author" value="<?= e($q) ?>">
     <select name="category_id">
-        <option value="">All categories</option>
+        <option value=""<?= $category_id === '' ? ' selected' : '' ?>>All categories</option>
         <?php foreach ($categories as $cat): ?>
-            <option value="<?= e($cat['id']) ?>"><?= e($cat['name']) ?></option>
+            <option value="<?= e($cat['id']) ?>"<?= (string)$category_id === (string)$cat['id'] ? ' selected' : '' ?>><?= e($cat['name']) ?></option>
         <?php endforeach; ?>
     </select>
     <button type="submit">Search</button>
