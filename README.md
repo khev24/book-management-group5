@@ -54,3 +54,16 @@ A small web app for a librarian or admin to keep a record of books: add, view, s
 | **Huit, James Dominic L.** | Database Engineer and Backend Developer | Database and connection, List books, Search and filter |
 | **Ignacio, Brent Michael S.** | DevOps / Docker Engineer and Backend Developer | Docker setup, Edit book, Delete book |
 | **Ilagan, Kristia Grace** | Frontend / UI Developer | Layout and CSS, Add book, form validation |
+
+## Merge Conflict Log
+- **What conflicted:** `src/index.php`, the `<h1>` heading line. **Ilagan, Kristia Grace** changed it to "Book Management System for Librarians" and **Ignacio, Brent Michael S.** changed it to "Book Management System by Group 5" on different branches.
+- **How it happened:** Both branches were created from the same `main`. **Ilagan, Kristia Grace**'s PR was merged first, so **Ignacio, Brent Michael S.**'s PR then showed a conflict.
+- **How it was resolved:** **Ignacio, Brent Michael S.** ran `git pull --no-rebase origin main` on their branch, removed the `<<<<<<<`, `=======` and `>>>>>>>` markers, kept one correct line, then committed and pushed.
+- **Screenshot of the conflict:** ![Conflict](docs/screenshots/conflict.png)
+- **Screenshot of the resolution:** ![Resolved](docs/screenshots/conflict-resolved.png)
+
+## Team workflow
+- Feature branches (`feature/<name>`, `fix/<name>`), and no direct pushes to `main`
+- Every pull request needs at least 1 approval from another member
+- Tasks tracked with GitHub Issues and a Projects board
+- `.env` is never committed; `.env.example` is provided
