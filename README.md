@@ -46,3 +46,11 @@ A small web app for a librarian or admin to keep a record of books: add, view, s
 | Edit book | ![Edit book](docs/screenshots/edit-book.png) |
 | Delete confirmation | ![Delete](docs/screenshots/delete-confirm.png) |
 | Categories | ![Categories](docs/screenshots/categories.png) |
+
+## Group members
+| Member | Role | What they built |
+|---|---|---|
+| **Jalbuena, Khevin Franz E.** | Project Lead, QA and Documentation | Repository setup, Projects board, Categories, testing, README |
+| **Huit, James Dominic L.** | Database Engineer and Backend Developer | Database and connection, List books, Search and filter |
+| **Ignacio, Brent Michael S.** | DevOps / Docker Engineer and Backend Developer | Docker setup, Edit book, Delete book |
+| **Ilagan, Kristia Grace** | Frontend / UI Developer | Layout and CSS, Add book, form validation |
