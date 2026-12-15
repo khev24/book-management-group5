@@ -2,6 +2,12 @@
 require __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+$q = trim($_GET['q'] ?? '');
+$category_id = $_GET['category_id'] ?? '';
+
+$catStmt = $pdo->query('SELECT id, name FROM categories ORDER BY name');
+$categories = $catStmt->fetchAll();
+
 $stmt = $pdo->prepare('
     SELECT b.id, b.title, b.author, b.isbn,
            c.name AS category_name,
@@ -18,6 +24,18 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <h2>Books</h2>
 <p><a href="add.php">Add book</a></p>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Search title or author">
+    <select name="category_id">
+        <option value="">All categories</option>
+        <?php foreach ($categories as $cat): ?>
+            <option value="<?= e($cat['id']) ?>"><?= e($cat['name']) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit">Search</button>
+    <a href="list.php">Clear</a>
+</form>
 
 <?php if (!$books): ?>
     <p>No books found.</p>
