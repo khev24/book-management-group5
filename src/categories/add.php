@@ -32,16 +32,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 include __DIR__ . '/../includes/header.php';
 ?>
-<h2>Add Category</h2>
+<div class="card">
+    <h1 class="page-title">Add Category</h1>
 
-<?php foreach ($errors as $error): ?>
-    <p class="error"><?= e($error) ?></p>
-<?php endforeach; ?>
+    <?php if ($errors): ?>
+        <div class="alert alert-error">
+            <ul>
+                <?php foreach ($errors as $error): ?>
+                    <li><?= e($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
 
-<form method="post">
-    <label for="name">Category name</label>
-    <input type="text" id="name" name="name" value="<?= e($name) ?>" maxlength="100" required>
-    <button type="submit">Save</button>
-    <a href="list.php">Cancel</a>
-</form>
+    <form method="post">
+        <div class="form-group">
+            <label for="name">Category name</label>
+            <input type="text" id="name" name="name" value="<?= e($name) ?>" maxlength="100" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save category</button>
+            <a href="list.php" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

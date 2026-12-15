@@ -8,12 +8,15 @@ $categories = $stmt->fetchAll();
 
 include __DIR__ . '/../includes/header.php';
 ?>
-<h2>Categories</h2>
-<p><a href="add.php">Add category</a></p>
+<div class="page-head">
+    <h2>Categories</h2>
+    <a class="btn btn-primary" href="add.php">Add category</a>
+</div>
 
 <?php if (!$categories): ?>
-    <p>No categories found.</p>
+    <p class="empty">No categories found.</p>
 <?php else: ?>
+    <div class="table-wrap">
     <table>
         <thead>
             <tr><th>ID</th><th>Name</th></tr>
@@ -27,5 +30,6 @@ include __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
